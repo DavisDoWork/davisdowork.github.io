@@ -4,20 +4,20 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Thinh Duy Do | Data Analyst</title>
-<meta name="description" content="Thinh Duy Do, Data Science student at UC San Diego. Portfolio of data analysis, dashboards, and machine learning projects." />
+<meta name="description" content="Thinh Duy Do, Data Science student at UC San Diego. Portfolio of SQL analysis, dashboards, and data pipelines for data analyst roles." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --bg: #0b0b0f;
-    --panel: #15151c;
-    --line: #2a2a35;
-    --text: #f2f2f5;
-    --muted: #9a9aa8;
-    --accent: #a25bff;
-    --grad: linear-gradient(90deg, #7a4dff, #ff5fa2 60%, #ff8a3d);
-    --radius: 18px;
+    --bg: #ffffff;
+    --panel: #f7f8fa;
+    --line: #e4e6eb;
+    --text: #111114;
+    --muted: #5f6370;
+    --accent: #0f766e;
+    --accent-soft: #e6f4f2;
+    --radius: 16px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
@@ -26,53 +26,46 @@
     background: var(--bg);
     color: var(--text);
     line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
   }
-  h1, h2, h3, .display { font-family: "Archivo Black", "Inter", sans-serif; letter-spacing: -0.01em; }
+  h1, h2, h3 { font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
   a { color: inherit; }
   img { max-width: 100%; display: block; }
   .container { width: min(1100px, 92%); margin: 0 auto; }
   section { padding: 96px 0; border-top: 1px solid var(--line); }
-  .eyebrow { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.18em; color: var(--muted); }
-  .section-title { font-size: clamp(2rem, 5vw, 3.2rem); margin: 8px 0 40px; }
+  .eyebrow { font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em; color: var(--muted); }
+  .section-title { font-size: clamp(2rem, 4.6vw, 3rem); margin: 10px 0 40px; }
 
   /* Nav */
   nav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 50;
-    background: rgba(11, 11, 15, 0.8); backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--line);
   }
   nav .container { display: flex; justify-content: space-between; align-items: center; height: 64px; }
-  .logo { font-family: "Archivo Black", sans-serif; text-decoration: none; }
+  .logo { font-weight: 800; text-decoration: none; font-size: 1.1rem; }
   .nav-links { display: flex; gap: 22px; list-style: none; }
-  .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.9rem; transition: color .2s; }
+  .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 500; transition: color .2s; }
   .nav-links a:hover, .nav-links a.active { color: var(--text); }
-  .progress { position: absolute; bottom: -1px; left: 0; height: 2px; width: 0; background: var(--grad); }
+  .progress { position: absolute; bottom: -1px; left: 0; height: 2px; width: 0; background: var(--accent); }
 
   /* Buttons */
   .btn {
     display: inline-block; padding: 12px 22px; border-radius: 999px;
     text-decoration: none; font-weight: 600; font-size: 0.95rem;
-    border: 1px solid transparent; cursor: pointer; background: none; color: var(--text);
-    transition: transform .2s, box-shadow .2s, background .2s;
+    border: 1px solid var(--line); cursor: pointer; background: var(--bg); color: var(--text);
+    transition: transform .2s, background .2s, border-color .2s;
   }
-  .btn:hover { transform: translateY(-2px); }
-  .btn-primary { background: var(--grad); color: #fff; box-shadow: 0 10px 30px -10px rgba(255, 95, 162, .6); }
-  .btn-ghost { border-color: var(--line); }
-  .btn-ghost:hover { border-color: var(--accent); }
+  .btn:hover { transform: translateY(-2px); border-color: var(--text); }
+  .btn-primary { background: var(--text); border-color: var(--text); color: #fff; }
+  .btn-primary:hover { background: #2b2b33; }
+  .btn-ghost { background: var(--bg); }
 
   /* Hero */
   .hero { min-height: 100vh; display: flex; align-items: center; padding-top: 80px; border: none; position: relative; overflow: hidden; }
-  .hero::before {
-    content: ""; position: absolute; width: 520px; height: 520px; right: -120px; top: 10%;
-    background: radial-gradient(circle, rgba(162, 91, 255, .35), transparent 70%);
-    filter: blur(20px); pointer-events: none;
-  }
   .hero-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: center; }
-  .hero h1 {
-    font-size: clamp(2.6rem, 7vw, 5.2rem); line-height: 1; margin: 16px 0;
-    background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
-  .role { font-size: clamp(1.2rem, 2.5vw, 1.6rem); color: var(--muted); min-height: 2.2em; }
+  .hero h1 { font-size: clamp(2.6rem, 6.5vw, 4.8rem); line-height: 1.02; margin: 16px 0; }
+  .role { font-size: clamp(1.15rem, 2.4vw, 1.5rem); color: var(--muted); min-height: 2.2em; font-weight: 500; }
   .role .caret { display: inline-block; width: 2px; height: 1em; background: var(--accent); vertical-align: middle; margin-left: 4px; animation: blink 1s steps(2) infinite; }
   @keyframes blink { to { visibility: hidden; } }
   .hero-sub { margin: 20px 0 32px; max-width: 540px; color: var(--muted); }
@@ -85,12 +78,12 @@
   .photo-wrap img { width: 100%; height: 100%; object-fit: cover; }
   .photo-fallback {
     display: none; position: absolute; inset: 0; align-items: center; justify-content: center;
-    font-family: "Archivo Black", sans-serif; font-size: 4rem; background: var(--grad); color: #fff;
+    font-weight: 800; font-size: 4rem; background: var(--accent-soft); color: var(--accent);
   }
   .photo-wrap:has(img[style*="display: none"]) .photo-fallback { display: flex; }
   .float-chip {
-    position: absolute; left: -16px; bottom: 28px; background: var(--panel); border: 1px solid var(--line);
-    padding: 10px 14px; border-radius: 14px; font-size: 0.85rem; box-shadow: 0 20px 40px -20px #000;
+    position: absolute; left: -16px; bottom: 28px; background: var(--bg); border: 1px solid var(--line);
+    padding: 10px 14px; border-radius: 14px; font-size: 0.85rem; font-weight: 500; box-shadow: 0 16px 36px -18px rgba(17, 17, 20, .25);
     animation: float 4s ease-in-out infinite;
   }
   @keyframes float { 50% { transform: translateY(-8px); } }
@@ -102,13 +95,13 @@
   /* About */
   .about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; }
   .about-grid p + p { margin-top: 16px; }
-  .about-grid p { color: #d4d4dc; }
+  .about-grid p { color: #33353d; }
   .facts { display: grid; gap: 12px; align-content: start; }
   .fact { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
-  .fact strong { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); margin-bottom: 4px; font-weight: 500; }
+  .fact strong { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
   .skills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
   .skill {
-    padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); font-size: 0.88rem;
+    padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); font-size: 0.88rem; background: var(--bg);
     transition: border-color .2s, transform .2s; cursor: default;
   }
   .skill:hover { border-color: var(--accent); transform: translateY(-2px); }
@@ -116,61 +109,64 @@
   /* Experience */
   .timeline { position: relative; padding-left: 28px; }
   .timeline::before { content: ""; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
-  .job { position: relative; margin-bottom: 28px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
-  .job::before { content: ""; position: absolute; left: -28px; top: 28px; width: 14px; height: 14px; border-radius: 50%; background: var(--grad); }
+  .job { position: relative; margin-bottom: 28px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
+  .job::before { content: ""; position: absolute; left: -28px; top: 28px; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); }
   .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
   .job h3 { font-size: 1.2rem; }
   .job-date { color: var(--muted); font-size: 0.9rem; white-space: nowrap; }
-  .job ul { margin-top: 12px; padding-left: 18px; color: #d4d4dc; }
+  .job ul { margin-top: 12px; padding-left: 18px; color: #33353d; }
   .job li + li { margin-top: 6px; }
 
-  /* Projects */
-  .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
-  .project-card {
-    text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 26px; cursor: pointer; color: var(--text); font: inherit; position: relative; overflow: hidden;
-    transition: transform .25s, border-color .25s;
+  /* Research and project cards */
+  .research-card { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; }
+  .research-card h3 { font-size: 1.5rem; margin-bottom: 8px; }
+  .research-meta { color: var(--muted); font-size: 0.95rem; }
+  .research-card ul { margin-top: 20px; padding-left: 20px; color: #33353d; }
+  .research-card li + li { margin-top: 10px; }
+  .research-card .btn { margin-top: 24px; }
+  .project-list { display: grid; gap: 24px; margin-top: 40px; }
+  .project-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+  .tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+  .tag {
+    font-size: 0.8rem; font-weight: 500; padding: 6px 14px; border-radius: 999px;
+    background: var(--panel); border: 1px solid var(--line); color: #33353d;
   }
-  .project-card::after {
-    content: ""; position: absolute; inset: 0; background: var(--grad); opacity: 0; transition: opacity .3s; pointer-events: none; z-index: 0;
+  .status {
+    font-size: 0.75rem; font-weight: 600; padding: 6px 14px; border-radius: 999px;
+    border: 1px solid var(--line); color: var(--muted); background: var(--bg); white-space: nowrap;
   }
-  .project-card:hover { transform: translateY(-6px); border-color: transparent; }
-  .project-card:hover::after { opacity: .06; }
-  .project-card > * { position: relative; z-index: 1; }
-  .project-num { font-family: "Archivo Black", sans-serif; font-size: 2.6rem; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .project-card h3 { font-size: 1.25rem; margin: 8px 0; }
-  .project-card p { color: var(--muted); font-size: 0.95rem; }
-  .tag-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 16px; }
-  .tag { font-size: 0.75rem; padding: 4px 10px; border-radius: 999px; background: #22222c; color: #cfcfd9; }
-  .status { position: absolute; top: 22px; right: 22px; font-size: 0.7rem; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
-  .status.live { border-color: #3ddc97; color: #3ddc97; }
-
-  dialog {
-    width: min(640px, 92%); background: var(--panel); color: var(--text); border: 1px solid var(--line);
-    border-radius: 22px; padding: 0; box-shadow: 0 30px 80px -20px #000;
-  }
-  dialog::backdrop { background: rgba(0, 0, 0, .7); backdrop-filter: blur(4px); }
-  .dialog-body { padding: 32px; }
-  .dialog-body h3 { font-size: 1.6rem; margin: 10px 0 12px; }
-  .dialog-body ul { padding-left: 20px; color: #d4d4dc; margin: 16px 0; }
-  .dialog-body li + li { margin-top: 6px; }
-  .dialog-close { position: absolute; top: 14px; right: 14px; background: #22222c; border: none; color: var(--text); width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 1rem; }
-  .dialog-links { display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
-  .dialog-wrap { position: relative; }
+  .status.live { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+  .project-links { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+  .project-links .btn { margin-top: 0; }
 
   /* Contact */
   .contact-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: start; }
-  .contact-big { font-family: "Archivo Black", sans-serif; font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1.05; }
+  .contact-big { font-size: clamp(2rem, 4.8vw, 3.4rem); line-height: 1.05; }
   .contact-list { display: grid; gap: 12px; }
   .contact-item {
     display: flex; justify-content: space-between; align-items: center; gap: 12px;
-    background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px;
     text-decoration: none; transition: border-color .2s, transform .2s;
   }
-  .contact-item:hover { border-color: var(--accent); transform: translateX(4px); }
-  .contact-item small { color: var(--muted); display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: .12em; }
-  .copy-btn { background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 999px; padding: 6px 12px; cursor: pointer; font: inherit; font-size: 0.8rem; }
-  .copy-btn:hover { color: var(--text); border-color: var(--accent); }
+  .contact-item:hover { border-color: var(--text); transform: translateX(4px); }
+  .contact-item small { color: var(--muted); display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: .12em; font-weight: 600; }
+  .copy-btn { background: var(--bg); border: 1px solid var(--line); color: var(--muted); border-radius: 999px; padding: 6px 12px; cursor: pointer; font: inherit; font-size: 0.8rem; }
+  .copy-btn:hover { color: var(--text); border-color: var(--text); }
+
+  /* Social icons */
+  .socials { display: flex; gap: 12px; margin-top: 16px; align-items: center; }
+  .social-icon {
+    width: 35px; height: 35px; border-radius: 50%; border: 1px solid var(--line);
+    display: grid; place-items: center; color: var(--text); background: var(--bg);
+    transition: border-color .2s, transform .2s;
+  }
+  .social-icon:hover { border-color: var(--text); transform: translateY(-3px); }
+  .social-icon svg { width: 15px; height: 15px; fill: currentColor; }
+  .social-icon.brand { border: none; background: none; border-radius: 0; width: 35px; height: 35px; }
+  .social-icon.brand:hover { border: none; transform: translateY(-3px); }
+  .social-icon.brand svg { width: 35px; height: 35px; fill: none; }
+  .social-icon.gmail { width: auto; height: auto; }
+  .social-icon.gmail svg { width: 35px; height: auto; }
 
   footer { padding: 32px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
   footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
@@ -195,7 +191,8 @@
   const CONFIG = {
     name: "Thinh Duy Do",
     contactEmail: "davisdo.work@gmail.com",
-    linkedin: "https://www.linkedin.com/in/davisdowork/"
+    linkedin: "https://www.linkedin.com/in/davisdowork/",
+    github: "https://github.com/DavisDoWork"
   };
 </script>
 
@@ -206,6 +203,7 @@
       <li><a href="#about">About</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#projects">Projects</a></li>
+      <li><a href="#research">Research</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     <div class="progress" id="progress"></div>
@@ -218,7 +216,7 @@
       <p class="eyebrow">Data Science · UC San Diego · GPA 3.6</p>
       <h1>Thinh Duy Do</h1>
       <div class="role" id="role"><span class="caret"></span></div>
-      <p class="hero-sub">I turn messy data into dashboards and findings people can act on, from SQL and ETL pipelines to statistical analysis and machine learning.</p>
+      <p class="hero-sub">I turn messy data into dashboards and findings that stakeholders can act on, using SQL, Python, and BI tools from the first query to the final chart.</p>
       <div class="hero-actions">
         <a href="#projects" class="btn btn-primary">View projects</a>
         <a href="#contact" class="btn btn-ghost">Get in touch</a>
@@ -236,16 +234,16 @@
   <div class="container about-grid">
     <div class="reveal">
       <p class="eyebrow">About me</p>
-      <h2 class="section-title">Analyst first,<br />engineer by training.</h2>
-      <p>I am a Data Science student at UC San Diego, where I study statistics, machine learning, and the data engineering behind them. My day-to-day strength is taking a question, pulling the right data with SQL and Python, and turning the results into a dashboard a stakeholder can use without help.</p>
-      <p>Most recently I worked as a Data Platform Intern at Rocket BI, where I tested BI platform features, validated data accuracy, built ETL steps into Google BigQuery, and designed Tableau and Power BI dashboards.</p>
+      <h2 class="section-title">Analysis that<br />leads to decisions.</h2>
+      <p>I am a Data Science student at UC San Diego, where I study statistics, databases, and the data engineering behind reporting. My strength is taking a business question, pulling the right data with SQL and Python, and turning the results into a dashboard a stakeholder can use without help.</p>
+      <p>Most recently I worked as a Data Platform Intern at Rocket BI, where I validated data accuracy, built ETL steps into Google BigQuery, and designed Tableau and Power BI dashboards for the team.</p>
       <p>Outside work I follow soccer analytics closely and enjoy travel.</p>
       <div class="skills" id="skills"></div>
     </div>
     <div class="facts reveal">
       <div class="fact"><strong>Education</strong>Data Science, UC San Diego (HDSI). GPA 3.6</div>
       <div class="fact"><strong>Target role</strong>Data Analyst</div>
-      <div class="fact"><strong>Also interested in</strong>Machine learning, AI engineering</div>
+      <div class="fact"><strong>Core tools</strong>SQL, Python, Tableau, Power BI, Google BigQuery</div>
       <div class="fact"><strong>Location</strong>San Diego, CA<br />Open to relocation</div>
     </div>
   </div>
@@ -255,6 +253,17 @@
   <div class="container">
     <p class="eyebrow reveal">Experience</p>
     <div class="timeline" style="margin-top:40px">
+      <article class="job reveal">
+        <div class="job-head">
+          <h3>Data Science Intern · Sharedi</h3>
+          <span class="job-date">Oct 2026 – Present</span>
+        </div>
+        <ul>
+          <li>Built an LLM extraction pipeline with Claude that turns crawled job postings into structured fields such as skills, seniority, compensation, and work authorization. Iterated prompts from v5 to v6 and checked each run with a Python validation script for schema and consistency, passing 10 of 10 test postings.</li>
+          <li>Benchmarked Claude Haiku 5.5 against Opus 5.5 on accuracy, token use, and cost. Haiku agreed with Opus on 96% of key fields across the test postings at about one-sixteenth of the cost, which made daily batch extraction practical.</li>
+          <li>Designed the offline insights pipeline for the Insights Finder: crawl, store in a production table, extract with batch LLM calls, and index multivalued fields for fast queries. Estimated query and batch costs to plan aggregations for skill demand, pay ranges, and seniority trends over time.</li>
+        </ul>
+      </article>
       <article class="job reveal">
         <div class="job-head">
           <h3>Data Platform Intern · Rocket BI</h3>
@@ -274,16 +283,25 @@
 <section id="projects">
   <div class="container">
     <p class="eyebrow reveal">Projects</p>
-    <div class="projects-grid" id="projects-grid" style="margin-top:40px"></div>
+    <div class="project-list" id="project-list"></div>
   </div>
 </section>
 
-<dialog id="project-dialog">
-  <div class="dialog-wrap">
-    <button class="dialog-close" aria-label="Close" onclick="document.getElementById('project-dialog').close()">✕</button>
-    <div class="dialog-body" id="dialog-body"></div>
+<section id="research">
+  <div class="container">
+    <p class="eyebrow reveal">Research</p>
+    <div class="research-card reveal" style="margin-top:40px">
+      <h3>Direct Multi-Horizon GATv2 for Train Delay Prediction</h3>
+      <p class="research-meta">Thinh Duy Do · Halıcıoğlu Data Science Institute, UC San Diego</p>
+      <ul>
+        <li>Built a direct multi-horizon GATv2 model that predicts the next three NYC subway delays at once from an event graph, instead of feeding each prediction back into the next one to limit error build-up.</li>
+        <li>On 77,361 validation events, its error stayed nearly flat from t+1 to t+3 (MAE 2.65 to 2.75 min), while the autoregressive GATv2 rose from 2.41 to 3.12 min. It also had the best delay-detection scores (accuracy 0.946, F1 0.944).</li>
+        <li>Persistence, which predicts that the delay stays the same, still had the lowest MAE (0.73 min), so the gain is in multi-horizon stability and delay detection rather than overall regression.</li>
+      </ul>
+      <a class="btn btn-primary" href="https://github.com/DavisDoWork/Direct-Multi-horizon-GATv2/blob/main/paper/direc_multihorizon_GATv2.pdf" target="_blank" rel="noopener">Read the paper (PDF) →</a>
+    </div>
   </div>
-</dialog>
+</section>
 
 <section id="contact">
   <div class="container contact-grid">
@@ -292,7 +310,25 @@
       <h2 class="contact-big">Let's build something<br />with your data.</h2>
       <p style="color:var(--muted);margin-top:20px;max-width:480px">Open to data analyst roles and internships. The fastest way to reach me is email.</p>
     </div>
-    <div class="contact-list reveal" id="contact-list"></div>
+    <div class="reveal">
+      <div class="socials">
+        <a class="social-icon brand gmail" href="mailto:davisdo.work@gmail.com" aria-label="Email me on Gmail" title="Email: davisdo.work@gmail.com">
+          <svg viewBox="0 0 48 36" aria-hidden="true">
+            <path fill="#4285F4" d="M3.5 36h6.8V18.8L0 10.6v22.9C0 34.4 1.6 36 3.5 36z"/>
+            <path fill="#34A853" d="M37.7 36h6.8c1.9 0 3.5-1.6 3.5-3.5V10.6L37.7 18.8z"/>
+            <path fill="#FBBC04" d="M37.7 3.2v15.6L48 10.6V6.4c0-3.9-4.4-6.1-7.5-3.8z"/>
+            <path fill="#EA4335" d="M10.3 18.8V3.2L24 13.4 37.7 3.2v15.6L24 29.1z"/>
+            <path fill="#C5221F" d="M0 6.4v4.2l10.3 8.2V3.2L7.5 2.6C4.4.3 0 2.5 0 6.4z"/>
+          </svg>
+        </a>
+        <a class="social-icon" href="https://github.com/DavisDoWork" target="_blank" rel="noopener" aria-label="GitHub profile" title="GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
+        <a class="social-icon brand" href="https://www.linkedin.com/in/davisdowork/" target="_blank" rel="noopener" aria-label="LinkedIn profile" title="LinkedIn">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="2" fill="#0A66C2"/><path fill="#FFFFFF" d="M4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V10.13c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.998c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/></svg>
+        </a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -305,16 +341,30 @@
 
 <script>
 /* ---------- Data: edit content here ---------- */
-const SKILLS = ["Python", "SQL", "pandas", "Tableau", "Power BI", "Google BigQuery", "ETL", "Statistics", "Hypothesis testing", "Regression", "scikit-learn", "PyTorch", "Git", "Data visualization"];
+const SKILLS = ["SQL", "Python", "pandas", "Tableau", "Power BI", "Google BigQuery", "ETL", "Data visualization", "Statistics", "Hypothesis testing", "Regression", "Data quality", "Git"];
 
 const PROJECTS = [
   {
-    num: "01", title: "Cooking Time vs. Recipe Ratings", status: "Live",
+    title: "Customer Churn Analysis with SQL", status: "Live",
+    summary: "SQL and Python analysis of customer churn, from a cleaned dataset to churn drivers.",
+    details: [
+      "Cleaned the customer dataset before analysis so churn comparisons rest on consistent records.",
+      "Used SQL queries and a Jupyter notebook to explore which customer patterns relate to churn.",
+      "Published a live report site and the full code on GitHub."
+    ],
+    tools: ["SQL", "Python", "Jupyter", "pandas"],
+    links: [
+      { label: "Live site", href: "https://davisdowork.github.io/Customer_Churns_SQL/" },
+      { label: "Code", href: "https://github.com/DavisDoWork/Customer_Churns_SQL" }
+    ]
+  },
+  {
+    title: "Cooking Time vs. Recipe Ratings", status: "Live",
     summary: "Statistical analysis of whether cooking time predicts recipe ratings, using Food.com data.",
     details: [
-      "Exploratory data analysis and a missingness review.",
-      "Hypothesis test and a regression model of ratings.",
-      "Includes a fairness check on how the model treats different recipe groups."
+      "Started with exploratory analysis and a missingness review before any modeling.",
+      "Ran a hypothesis test and a regression model of ratings to measure whether cooking time carries signal.",
+      "Checked whether the model treats different recipe groups fairly."
     ],
     tools: ["Python", "pandas", "Statistics", "Regression"],
     links: [
@@ -323,29 +373,14 @@ const PROJECTS = [
     ]
   },
   {
-    num: "02", title: "Subway Delay Forecasting with GNNs", status: "Research",
-    summary: "Graph neural network research on NYC subway delay forecasting using MTA GTFS data.",
+    title: "Financial Statements Dashboard", status: "Personal",
+    summary: "An interactive BigQuery dashboard that visualizes financial-statement data.",
     details: [
-      "Built an event graph of arrivals, departures, and trip relationships.",
-      "Compared autoregressive GATv2 against a direct multi-horizon model.",
-      "Presented as a conference poster."
+      "Visualizes financial-statement data as an interactive dashboard.",
+      "Built on Google BigQuery, using SQL to query the statements."
     ],
-    tools: ["PyTorch Geometric", "GATv2", "AWS EC2", "Python"],
-    links: [{ label: "Code", href: "https://github.com/DavisDoWork/Direct-Multi-horizon-GATv2" }]
-  },
-  {
-    num: "03", title: "Customer Churn Analysis with SQL", status: "Live",
-    summary: "SQL and Python analysis of customer churn, from a cleaned customer dataset to churn drivers.",
-    details: [
-      "Cleaned the customer dataset before analysis.",
-      "Used SQL queries and a Jupyter notebook to explore churn patterns.",
-      "Full code and notebook are available on GitHub."
-    ],
-    tools: ["SQL", "Python", "Jupyter", "pandas"],
-    links: [
-      { label: "Live site", href: "https://davisdowork.github.io/Customer_Churns_SQL/" },
-      { label: "Code", href: "https://github.com/DavisDoWork/Customer_Churns_SQL" }
-    ]
+    tools: ["Google BigQuery", "SQL", "Data visualization"],
+    links: []
   }
 ];
 
@@ -356,59 +391,23 @@ document.getElementById("skills").innerHTML =
   SKILLS.map(s => `<span class="skill">${s}</span>`).join("");
 
 function renderProjects() {
-  document.getElementById("projects-grid").innerHTML = PROJECTS.map((p, i) => `
-    <button class="project-card reveal" data-index="${i}">
-      <span class="status ${p.status === "Live" ? "live" : ""}">${p.status}</span>
-      <div class="project-num">${p.num}</div>
-      <h3>${p.title}</h3>
-      <p>${p.summary}</p>
+  document.getElementById("project-list").innerHTML = PROJECTS.map(p => `
+    <article class="research-card reveal">
+      <div class="project-head">
+        <h3>${p.title}</h3>
+        <span class="status ${p.status === "Live" ? "live" : ""}">${p.status}</span>
+      </div>
+      <p class="research-meta">${p.summary}</p>
+      <ul>${p.details.map(d => `<li>${d}</li>`).join("")}</ul>
       <div class="tag-row">${p.tools.map(t => `<span class="tag">${t}</span>`).join("")}</div>
-    </button>
+      ${p.links.length ? `<div class="project-links">${p.links.map(l => `<a class="btn btn-ghost" href="${l.href}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("")}</div>` : ""}
+    </article>
   `).join("");
   observeReveals();
 }
 
-document.getElementById("projects-grid").addEventListener("click", e => {
-  const card = e.target.closest(".project-card");
-  if (!card) return;
-  const p = PROJECTS[card.dataset.index];
-  document.getElementById("dialog-body").innerHTML = `
-    <p class="eyebrow">Project ${p.num} · ${p.status}</p>
-    <h3>${p.title}</h3>
-    <p style="color:var(--muted)">${p.summary}</p>
-    <ul>${p.details.map(d => `<li>${d}</li>`).join("")}</ul>
-    <div class="tag-row">${p.tools.map(t => `<span class="tag">${t}</span>`).join("")}</div>
-    <div class="dialog-links">${p.links.map(l => `<a class="btn btn-ghost" href="${l.href}" target="_blank" rel="noopener">${l.label}</a>`).join("")}</div>
-  `;
-  document.getElementById("project-dialog").showModal();
-});
-
-document.getElementById("project-dialog").addEventListener("click", e => {
-  if (e.target.id === "project-dialog") e.target.close();
-});
-
-/* Contact list with copy button */
-const contactItems = [
-  { label: "Email", value: CONFIG.contactEmail, href: `mailto:${CONFIG.contactEmail}`, copy: true },
-  { label: "LinkedIn", value: "linkedin.com/in/davisdowork", href: CONFIG.linkedin }
-];
-document.getElementById("contact-list").innerHTML = contactItems.map(c => `
-  <a class="contact-item" href="${c.href}" ${c.href.startsWith("http") ? 'target="_blank" rel="noopener"' : ""}>
-    <div><small>${c.label}</small>${c.value}</div>
-    ${c.copy ? `<button class="copy-btn" data-copy="${c.value}">Copy</button>` : "→"}
-  </a>
-`).join("");
-document.getElementById("contact-list").addEventListener("click", e => {
-  const btn = e.target.closest(".copy-btn");
-  if (!btn) return;
-  e.preventDefault();
-  navigator.clipboard?.writeText(btn.dataset.copy);
-  btn.textContent = "Copied";
-  setTimeout(() => (btn.textContent = "Copy"), 1500);
-});
-
 /* Typing role animation */
-const roles = ["Data Analyst", "Machine Learning Engineer", "AI Engineer", "Dashboard Builder"];
+const roles = ["Data Analyst", "BI Analyst", "Analytics Engineer", "Dashboard Builder"];
 const roleEl = document.getElementById("role");
 let r = 0, c = 0, deleting = false;
 function type() {
