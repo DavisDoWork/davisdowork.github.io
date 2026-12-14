@@ -138,6 +138,7 @@
   .status.live { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
   .project-links { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
   .project-links .btn { margin-top: 0; }
+  .project-img { margin-top: 20px; width: 100%; border-radius: 12px; border: 1px solid var(--line); }
 
   /* Contact */
   .contact-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: start; }
@@ -385,14 +386,18 @@ const PROJECTS = [
     ]
   },
   {
-    title: "Financial Statements Dashboard", status: "Personal",
-    summary: "An interactive BigQuery dashboard that visualizes financial-statement data.",
+    title: "NVIDIA Financial Statements Dashboard", status: "Personal",
+    summary: "A Power BI dashboard tracking NVIDIA's financial performance and health from 2011 to 2023.",
     details: [
-      "Visualizes financial-statement data as an interactive dashboard.",
-      "Built on Google BigQuery, using SQL to query the statements."
+      "Shows headline KPI cards for revenue, net income, EPS, gross profit, and ROE across the period.",
+      "Charts profitability over time (revenue, net income, gross profit, net profit margin) next to return measures (ROE and ROA).",
+      "Tracks operating cash flow and balance-sheet health through the current ratio and debt-to-equity ratio, with a year-by-year table of the underlying figures."
     ],
-    tools: ["Google BigQuery", "SQL", "Data visualization"],
-    links: []
+    tools: ["Power BI", "Data visualization", "Financial analysis"],
+    image: { src: "assets/nvidia-dashboard.jpg", alt: "Power BI dashboard of NVIDIA revenue, profit, ROE, ROA, cash flow, and liquidity ratios, 2011 to 2023" },
+    links: [
+      { label: "Download .pbix", href: "assets/nvidia-financial-statements.pbix", download: true }
+    ]
   }
 ];
 
@@ -411,8 +416,9 @@ function renderProjects() {
       </div>
       <p class="research-meta">${p.summary}</p>
       <ul>${p.details.map(d => `<li>${d}</li>`).join("")}</ul>
+      ${p.image ? `<a href="${p.image.src}" target="_blank" rel="noopener"><img class="project-img" src="${p.image.src}" alt="${p.image.alt}" loading="lazy" /></a>` : ""}
       <div class="tag-row">${p.tools.map(t => `<span class="tag">${t}</span>`).join("")}</div>
-      ${p.links.length ? `<div class="project-links">${p.links.map(l => `<a class="btn btn-ghost" href="${l.href}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("")}</div>` : ""}
+      ${p.links.length ? `<div class="project-links">${p.links.map(l => l.download ? `<a class="btn btn-ghost" href="${l.href}" download>${l.label} ↓</a>` : `<a class="btn btn-ghost" href="${l.href}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("")}</div>` : ""}
     </article>
   `).join("");
   observeReveals();
